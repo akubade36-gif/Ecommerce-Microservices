@@ -1,0 +1,18 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: payment-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/paymentdb
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+jwt:
+  secret: mysecretkey12345678901234567890
+razorpay:
+  key-id: rzp_test_RSYq8e4UyD3FJh
+  key-secret: rGt3aovQF8jyyhkDvqhkTp1U
+  webhook-secret: webhook2197

@@ -1,0 +1,14 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: order-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/orderdb
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+jwt:
+  secret: mysecretkey12345678901234567890

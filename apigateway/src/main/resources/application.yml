@@ -1,0 +1,83 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Public: Register & Login
+        - id: auth-public
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/register,/auth/login
+          filters:
+            - StripPrefix=0
+
+        # Secured: All other auth routes
+        - id: auth-secured
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=0
+
+        # Admin: Products
+        - id: product-admin
+          uri: lb://product-service
+          predicates:
+            - Path=/products/**
+          filters:
+            - StripPrefix=0
+
+        # User: Cart, Order
+        - id: cart-service
+          uri: lb://cart-service
+          predicates:
+            - Path=/carts/**
+          filters:
+            - StripPrefix=0
+
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/orders/**
+          filters:
+            - StripPrefix=0
+
+        # Payment (initiate & webhook)
+        - id: payment-initiate
+          uri: lb://payment-service
+          predicates:
+            - Path=/payments/initiate
+          filters:
+            - StripPrefix=0
+
+        - id: payment-webhook
+          uri: lb://payment-service
+          predicates:
+            - Path=/payments/webhook
+          filters:
+            - StripPrefix=0
+
+        # Clear cart (user)
+        - id: cart-clear
+          uri: lb://cart-service
+          predicates:
+            - Path=/carts/*/clear
+          filters:
+            - StripPrefix=0
+
+        # Confirm paid (internal)
+        - id: order-confirm-paid
+          uri: lb://order-service
+          predicates:
+            - Path=/orders/*/confirm-paid
+          filters:
+            - StripPrefix=0
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+jwt:
+  secret: mysecretkey12345678901234567890
