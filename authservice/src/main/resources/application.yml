@@ -11,5 +11,5 @@ eureka:
     service-url:
       defaultZone: http://localhost:8761/eureka
 jwt:
-  secret: mysecretkey12345678901234567890
+  secret: mySuperSecretKeyThatIsAtLeast32CharsLong1234567890abcdef
   expiration: 86400000  # 1 day in ms

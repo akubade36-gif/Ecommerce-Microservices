@@ -11,7 +11,7 @@ eureka:
     service-url:
       defaultZone: http://localhost:8761/eureka
 jwt:
-  secret: mysecretkey12345678901234567890
+  secret: mySuperSecretKeyThatIsAtLeast32CharsLong1234567890abcdef
 razorpay:
   key-id: rzp_test_RSYq8e4UyD3FJh
   key-secret: rGt3aovQF8jyyhkDvqhkTp1U
